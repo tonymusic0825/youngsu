@@ -7,6 +7,78 @@
 
 export const projects = [
   {
+    id: 'nanostory',
+    title: 'nanostory-10m',
+    blurb:
+      "A 10M-parameter GPT-style language model, built from scratch in PyTorch, that writes short children's stories. Includes a controlled GPT-2 vs Llama architecture experiment.",
+    image: 'images/nanostory/cover.webp',
+    tags: ['Python', 'PyTorch', 'Transformers', 'LLMs'],
+    kind: 'Personal',
+    status: 'complete',
+    link: 'https://github.com/tonymusic0825/nanostory-10m',
+    featured: true,
+  },
+  {
+    id: 'mnist-diffusion',
+    title: 'MNIST Diffusion',
+    blurb:
+      'A conditional diffusion model, built from scratch in PyTorch, that turns pure noise into whichever handwritten digit you ask for.',
+    image: 'images/mnist-diffusion/cover.webp',
+    tags: ['Python', 'PyTorch', 'Diffusion', 'Generative AI'],
+    kind: 'Personal',
+    status: 'complete',
+    link: 'https://github.com/tonymusic0825/MNIST-Diffusion',
+    featured: true,
+  },
+  {
+    id: 'elgis',
+    title: 'ELGIS: Power Load Forecasting',
+    blurb:
+      "Capstone with GridQube: an interactive map for planning Queensland's electricity network, with a PyTorch model that forecasts daily load under different scenarios.",
+    image: 'images/elgis/cover.webp',
+    tags: ['PyTorch', 'Flask', 'React', 'PostGIS', 'Docker'],
+    kind: 'School',
+    status: 'complete',
+    link: 'https://github.com/DeadmanJ/elgis',
+    featured: true,
+  },
+  {
+    id: 'snake-ai',
+    title: 'Snake Game AI',
+    blurb:
+      'A neural network that teaches itself to play Snake. Both the game and the agent are built from scratch, trained with Q-learning in PyTorch.',
+    image: 'images/snake-ai/cover.webp',
+    tags: ['Python', 'PyTorch', 'Reinforcement Learning'],
+    kind: 'Personal',
+    status: 'complete',
+    link: 'https://github.com/tonymusic0825/snake-game-AI',
+    featured: true,
+  },
+  {
+    id: 'vqvae-hipmri',
+    title: 'VQ-VAE for Prostate MRI',
+    blurb:
+      'A Vector-Quantised VAE that compresses prostate MRI slices into a grid of learned codes and rebuilds them with a test-set SSIM of 0.91.',
+    image: 'images/vqvae/cover.webp',
+    tags: ['Python', 'PyTorch', 'VQ-VAE', 'Medical Imaging'],
+    kind: 'School',
+    status: 'complete',
+    link: 'https://github.com/tonymusic0825/PatternAnalysis-2025/tree/topic-recognition/recognition/VQVAE-s4518282',
+    featured: true,
+  },
+  {
+    id: 'csse2310',
+    title: 'Systems Programming in C',
+    blurb:
+      'A multi-threaded image-processing server and client, a parallel find-and-run tool built on processes and pipes, and a word game, written in C for CSSE2310.',
+    image: 'images/csse2310/cover.webp',
+    tags: ['C', 'pthreads', 'Sockets', 'Linux'],
+    kind: 'School',
+    status: 'complete',
+    link: 'https://github.com/tonymusic0825/CSSE2310',
+    featured: true,
+  },
+  {
     id: 'nst',
     title: 'Neural Style Transfer',
     blurb:
@@ -16,19 +88,6 @@ export const projects = [
     kind: 'Personal',
     status: 'complete',
     link: 'https://github.com/tonymusic0825/NST',
-    featured: true,
-  },
-  {
-    id: 'snake-ai',
-    title: 'Snake Game AI',
-    blurb:
-      'A neural network that teaches itself to play Snake. Both the game and the agent are built from scratch, trained with Q-learning in PyTorch.',
-    image: 'images/snake-ai.webp',
-    tags: ['Python', 'PyTorch', 'Reinforcement Learning'],
-    kind: 'Personal',
-    status: 'complete',
-    link: 'https://github.com/tonymusic0825/snake-game-AI',
-    featured: true,
   },
   {
     id: 'flashcards',
@@ -40,7 +99,6 @@ export const projects = [
     kind: 'Personal',
     status: 'complete',
     link: null, // private repo
-    featured: true,
   },
   {
     id: 'sentiment',
@@ -72,17 +130,6 @@ export const projects = [
     kind: 'Personal',
     status: 'complete',
     link: 'https://github.com/tonymusic0825/A-Star-Search-Algorithm-',
-  },
-  {
-    id: 'csse2310',
-    title: 'CSSE2310: Computer Systems Programming',
-    blurb:
-      'Systems programming in C: string processing, process management, and a multi-threaded client–server image transformer.',
-    image: 'images/csse2310.webp',
-    tags: ['C', 'Systems', 'Networking'],
-    kind: 'School',
-    status: 'complete',
-    link: 'https://github.com/tonymusic0825/CSSE2310',
   },
   {
     id: 'ml-basics',

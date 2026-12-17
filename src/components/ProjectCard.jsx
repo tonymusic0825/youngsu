@@ -1,6 +1,8 @@
 import { motion } from 'motion/react'
-import { ArrowUpRight, Lock } from 'lucide-react'
+import { Link } from 'react-router'
+import { ArrowRight, ArrowUpRight, Lock } from 'lucide-react'
 import { asset } from '../lib/asset'
+import { hasStory } from '../data/stories'
 
 // Card with a glow that follows the cursor ("spotlight" effect).
 // The cursor position is written to CSS variables, so no React re-renders.
@@ -16,9 +18,16 @@ const STATUS = {
 }
 
 export default function ProjectCard({ project, index = 0 }) {
-  const { title, blurb, image, tags, kind, status, link } = project
+  const { id, title, blurb, image, tags, kind, status, link } = project
   const s = STATUS[status] ?? STATUS.complete
-  const Wrapper = link ? 'a' : 'div'
+  // Projects with a case study open it on the site; others go to GitHub
+  const story = hasStory(id)
+  const Wrapper = story ? Link : link ? 'a' : 'div'
+  const wrapperProps = story
+    ? { to: `/projects/${id}` }
+    : link
+      ? { href: link, target: '_blank', rel: 'noreferrer' }
+      : {}
 
   return (
     <motion.div
@@ -28,7 +37,7 @@ export default function ProjectCard({ project, index = 0 }) {
       transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
     >
       <Wrapper
-        {...(link ? { href: link, target: '_blank', rel: 'noreferrer' } : {})}
+        {...wrapperProps}
         onPointerMove={onPointerMove}
         className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-panel/60 transition duration-300 hover:-translate-y-1 hover:border-accent/40"
       >
@@ -58,7 +67,12 @@ export default function ProjectCard({ project, index = 0 }) {
         <div className="relative flex flex-1 flex-col p-6">
           <div className="flex items-start justify-between gap-4">
             <h3 className="text-lg font-semibold text-white">{title}</h3>
-            {link ? (
+            {story ? (
+              <ArrowRight
+                size={18}
+                className="mt-1 shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-accent-soft"
+              />
+            ) : link ? (
               <ArrowUpRight
                 size={18}
                 className="mt-1 shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-soft"
@@ -70,6 +84,11 @@ export default function ProjectCard({ project, index = 0 }) {
             )}
           </div>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{blurb}</p>
+          {story && (
+            <p className="mt-4 font-mono text-xs text-accent-soft">
+              read the case study <span className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+            </p>
+          )}
           <div className="mt-5 flex flex-wrap gap-2">
             {[kind, ...tags].map((t) => (
               <span
