@@ -221,6 +221,7 @@ export const microFlowDit = {
             ['Images seen', '≈35.8M'],
             ['GPU time', '≈49 h across 10 sessions (≈1.6 steps/s, ≈200 images/s)'],
             ['Final loss', 'training ≈0.81 (5k-step average), validation ≈0.78'],
+            ['PC Specs', 'RTX 5070 (12GB VRAM) · 9800X3D · 32GB DDR5 @ 6000'],
           ],
         },
         {
