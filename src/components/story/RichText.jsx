@@ -2,7 +2,11 @@
 //   **bold**   → highlighted text
 //   *italic*   → emphasis
 //   `code`     → inline code
-//   [label](https://…) → link
+//   [label](https://…) → link (new tab); [label](/projects/x) → in-site link
+import { Link } from 'react-router'
+
+const LINK_CLASS =
+  'text-accent-soft underline decoration-accent/40 underline-offset-4 transition hover:text-white hover:decoration-white/60'
 const TOKEN = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*[^*\s][^*]*\*)/g
 
 export default function RichText({ children }) {
@@ -30,6 +34,13 @@ export default function RichText({ children }) {
       )
     }
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+    if (link && link[2].startsWith('/')) {
+      return (
+        <Link key={i} to={link[2]} className={LINK_CLASS}>
+          {link[1]}
+        </Link>
+      )
+    }
     if (link) {
       return (
         <a
@@ -37,7 +48,7 @@ export default function RichText({ children }) {
           href={link[2]}
           target="_blank"
           rel="noreferrer"
-          className="text-accent-soft underline decoration-accent/40 underline-offset-4 transition hover:text-white hover:decoration-white/60"
+          className={LINK_CLASS}
         >
           {link[1]}
         </a>

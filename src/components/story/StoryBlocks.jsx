@@ -7,6 +7,7 @@ import SnakePlayer from './SnakePlayer'
 import CompareSlider from './CompareSlider'
 import ScenarioForecaster from './ScenarioForecaster'
 import ServerSim from './ServerSim'
+import FlowPlayer from './FlowPlayer'
 import { asset } from '../../lib/asset'
 
 // Renders one section's content blocks. Each block is a plain object in the
@@ -170,7 +171,16 @@ function Block({ block }) {
       )
 
     case 'chart':
-      return <LossChart data={block.data} caption={block.caption} />
+      return (
+        <LossChart
+          data={block.data}
+          caption={block.caption}
+          {...(block.series && { series: block.series })}
+          {...(block.formatX && { formatX: block.formatX })}
+          {...(block.xLabel && { xLabel: block.xLabel })}
+          {...(block.cap && { cap: block.cap })}
+        />
+      )
 
     case 'stream':
       return (
@@ -233,6 +243,7 @@ function Block({ block }) {
 export function HeroVisual({ hero }) {
   if (hero.type === 'stream') return <StreamedStory {...hero} />
   if (hero.type === 'diffusion') return <DiffusionPlayer {...hero} />
+  if (hero.type === 'flow') return <FlowPlayer {...hero} />
   if (hero.type === 'snake') return <SnakePlayer {...hero} />
   if (hero.type === 'compare') return <CompareSlider {...hero} />
   if (hero.type === 'forecaster') return <ScenarioForecaster {...hero} />

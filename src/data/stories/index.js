@@ -10,6 +10,7 @@ import { snakeAi } from './snake-ai'
 import { vqvaeHipmri } from './vqvae-hipmri'
 import { elgis } from './elgis'
 import { csse2310 } from './csse2310'
+import { microFlowDit } from './micro-flow-dit'
 
 export const stories = {
   nanostory,
@@ -18,6 +19,7 @@ export const stories = {
   'vqvae-hipmri': vqvaeHipmri,
   elgis,
   csse2310,
+  'micro-flow-dit': microFlowDit,
 }
 
 export const hasStory = (id) => Object.hasOwn(stories, id)

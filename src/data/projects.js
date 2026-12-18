@@ -7,6 +7,18 @@
 
 export const projects = [
   {
+    id: 'micro-flow-dit',
+    title: 'MicroFlowDiT-180m',
+    blurb:
+      'A 180M-parameter text-to-image Diffusion Transformer, trained from scratch with rectified flow matching.',
+    image: 'images/microflow/cover.webp',
+    tags: ['Python', 'PyTorch', 'Diffusion Transformer', 'Flow Matching'],
+    kind: 'Personal',
+    status: 'complete',
+    link: 'https://github.com/tonymusic0825/micro-flow-dit',
+    featured: true,
+  },
+  {
     id: 'nanostory',
     title: 'nanostory-10m',
     blurb:
