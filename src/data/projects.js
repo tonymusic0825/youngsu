@@ -7,6 +7,18 @@
 
 export const projects = [
   {
+    id: 'microflow-512',
+    title: 'MicroFlowDiT: Fine-tune',
+    blurb:
+      'Fine-tuning my from-scratch text-to-image model, resolution scaling and rectified-flow finetuning',
+    image: 'images/microflow-512/cover.webp',
+    tags: ['Python', 'PyTorch', 'Fine-tuning', 'Flow Matching'],
+    kind: 'Personal',
+    status: 'complete',
+    link: 'https://github.com/tonymusic0825/MicroFlowDIT-180m',
+    featured: true,
+  },
+  {
     id: 'micro-flow-dit',
     title: 'MicroFlowDiT-180m',
     blurb:

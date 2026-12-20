@@ -4,9 +4,21 @@ import { asset } from '../../lib/asset'
 // Before/after slider: drag the handle (or use the arrow keys) to compare an
 // original image with the model's reconstruction. Thumbnails switch examples.
 //
-// pairs: [{ orig: 'images/...webp', recon: 'images/...webp' }, ...]
+// pairs: [{ orig: 'images/...webp', recon: 'images/...webp', title?: 'shown above the picker' }, ...]
+// The defaults fit the VQ-VAE page (tall 1:2 slices); square images pass
+// aspect '1 / 1', a wider boxWidth and fewer thumbCols.
 
-export default function CompareSlider({ pairs, command, labels = ['Original', 'Reconstruction'], metric, caption }) {
+export default function CompareSlider({
+  pairs,
+  command,
+  labels = ['Original', 'Reconstruction'],
+  metric,
+  caption,
+  aspect = '1 / 2',
+  boxWidth = 260,
+  thumbCols = 8,
+  listLabel = 'Test-set examples',
+}) {
   const [index, setIndex] = useState(0)
   const [pos, setPos] = useState(50) // % from the left
   const boxRef = useRef(null)
@@ -29,11 +41,15 @@ export default function CompareSlider({ pairs, command, labels = ['Original', 'R
           <span className="ml-2 truncate font-mono text-xs text-slate-400">{command}</span>
         </div>
 
-        <div className="grid items-center gap-8 p-5 sm:p-8 md:grid-cols-[minmax(0,260px)_1fr] md:gap-12">
+        <div
+          className="grid items-center gap-8 p-5 sm:p-8 md:grid-cols-[minmax(0,var(--box))_1fr] md:gap-12"
+          style={{ '--box': `${boxWidth}px` }}
+        >
           {/* The comparison */}
           <div
             ref={boxRef}
-            className="relative mx-auto aspect-[1/2] w-full max-w-[260px] cursor-ew-resize touch-none overflow-hidden rounded-xl border border-white/10 bg-black select-none"
+            className="relative mx-auto w-full cursor-ew-resize touch-none overflow-hidden rounded-xl border border-white/10 bg-black select-none"
+            style={{ aspectRatio: aspect, maxWidth: boxWidth }}
             onPointerDown={(e) => {
               dragging.current = true
               e.currentTarget.setPointerCapture(e.pointerId)
@@ -42,10 +58,10 @@ export default function CompareSlider({ pairs, command, labels = ['Original', 'R
             onPointerMove={(e) => dragging.current && moveTo(e.clientX)}
             onPointerUp={() => (dragging.current = false)}
           >
-            <img src={asset(pair.recon)} alt={`${labels[1]} by the model`} className="absolute inset-0 h-full w-full object-cover" draggable="false" />
+            <img src={asset(pair.recon)} alt={pair.title ? `${labels[1]}: ${pair.title}` : `${labels[1]} by the model`} className="absolute inset-0 h-full w-full object-cover" draggable="false" />
             <img
               src={asset(pair.orig)}
-              alt={labels[0]}
+              alt={pair.title ? `${labels[0]}: ${pair.title}` : labels[0]}
               className="absolute inset-0 h-full w-full object-cover"
               style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
               draggable="false"
@@ -66,7 +82,7 @@ export default function CompareSlider({ pairs, command, labels = ['Original', 'R
               max={100}
               value={pos}
               onChange={(e) => setPos(Number(e.target.value))}
-              aria-label="Compare original and reconstruction"
+              aria-label={`Compare ${labels[0].toLowerCase()} and ${labels[1].toLowerCase()}`}
               className="absolute inset-x-0 bottom-0 h-11 w-full cursor-ew-resize opacity-0"
             />
             <span
@@ -85,8 +101,14 @@ export default function CompareSlider({ pairs, command, labels = ['Original', 'R
                 <p className="mt-2 text-sm text-slate-400">{metric.label}</p>
               </div>
             )}
-            <p className="mb-3 font-mono text-[11px] tracking-wider text-slate-400 uppercase">Test-set examples</p>
-            <div className="grid max-w-md grid-cols-8 gap-2" role="group" aria-label="Choose an example">
+            {pair.title && <p className="mb-5 min-h-[3.5rem] text-lg leading-snug text-white">“{pair.title}”</p>}
+            <p className="mb-3 font-mono text-[11px] tracking-wider text-slate-400 uppercase">{listLabel}</p>
+            <div
+              className="grid max-w-md gap-2"
+              style={{ gridTemplateColumns: `repeat(${thumbCols}, minmax(0, 1fr))` }}
+              role="group"
+              aria-label="Choose an example"
+            >
               {pairs.map((p, i) => (
                 <button
                   key={p.orig}
@@ -96,12 +118,12 @@ export default function CompareSlider({ pairs, command, labels = ['Original', 'R
                     setPos(50)
                   }}
                   aria-pressed={i === index}
-                  aria-label={`Example ${i + 1}`}
+                  aria-label={p.title ?? `Example ${i + 1}`}
                   className={`overflow-hidden rounded-lg border transition ${
                     i === index ? 'border-accent shadow-[0_0_18px_-6px_rgb(23_149_221)]' : 'border-white/10 opacity-60 hover:opacity-100'
                   }`}
                 >
-                  <img src={asset(p.recon)} alt="" className="aspect-[1/2] w-full object-cover" draggable="false" />
+                  <img src={asset(p.recon)} alt="" className="w-full object-cover" style={{ aspectRatio: aspect }} draggable="false" />
                 </button>
               ))}
             </div>

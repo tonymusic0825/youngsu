@@ -11,6 +11,7 @@ import { vqvaeHipmri } from './vqvae-hipmri'
 import { elgis } from './elgis'
 import { csse2310 } from './csse2310'
 import { microFlowDit } from './micro-flow-dit'
+import { microflow512 } from './microflow-512'
 
 export const stories = {
   nanostory,
@@ -20,6 +21,7 @@ export const stories = {
   elgis,
   csse2310,
   'micro-flow-dit': microFlowDit,
+  'microflow-512': microflow512,
 }
 
 export const hasStory = (id) => Object.hasOwn(stories, id)

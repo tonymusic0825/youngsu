@@ -8,6 +8,7 @@ import CompareSlider from './CompareSlider'
 import ScenarioForecaster from './ScenarioForecaster'
 import ServerSim from './ServerSim'
 import FlowPlayer from './FlowPlayer'
+import ImageViewer from './ImageViewer'
 import { asset } from '../../lib/asset'
 
 // Renders one section's content blocks. Each block is a plain object in the
@@ -82,10 +83,14 @@ function Bars({ bars, xLabel, yLabel, caption }) {
 }
 
 // A row of labelled images, e.g. results from each stage of a project
-function Gallery({ items, aspect = '1 / 2', caption }) {
+// cols: optionally force 3 or 4 columns on wider screens (6 items look best in 3)
+const GALLERY_COLS = { 3: 'grid-cols-2 sm:grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' }
+
+function Gallery({ items, aspect = '1 / 2', caption, cols }) {
+  const grid = GALLERY_COLS[cols] ?? (items.length > 3 ? GALLERY_COLS[4] : 'grid-cols-3')
   return (
     <figure className="my-10">
-      <div className={`grid gap-3 ${items.length > 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
+      <div className={`grid gap-3 ${grid}`}>
         {items.map((it) => (
           <div key={it.src} className="min-w-0 overflow-hidden rounded-2xl border border-white/[0.08] bg-panel/70">
             <img src={asset(it.src)} alt={it.alt ?? it.title} loading="lazy" className="w-full bg-black object-cover" style={{ aspectRatio: aspect }} />
@@ -218,6 +223,13 @@ function Block({ block }) {
 
     case 'gallery':
       return <Gallery {...block} />
+
+    case 'viewer':
+      return (
+        <div className="my-10">
+          <ImageViewer {...block} />
+        </div>
+      )
 
     case 'forecaster':
       return (
