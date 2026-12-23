@@ -14,6 +14,80 @@
   --color-violet: #8b7cff;
 }
 
+/* ── Light mode ────────────────────────────────────────────────────────────
+   The site is written dark-first with Tailwind's neutral classes (text-white,
+   text-slate-*, border-white/10, bg-ink, bg-panel …). Light mode swaps what those
+   colours mean, so no component needs light-mode classes:
+   "white" becomes near-black ink, the slate scale flips, and ink/panel turn light.
+   ThemeToggle sets data-theme on <html>; index.html sets it before first paint. */
+:root {
+  color-scheme: dark;
+}
+/* Chart line colours (see src/lib/chartColor.js); dark values are the originals */
+:root[data-theme='light'] {
+  --chart-cyan: #0a84c6;
+  --chart-blue: #0f6fb0;
+  --chart-violet: #6a58e0;
+  --chart-amber: #b4740e;
+  --chart-slate: #64748b;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #059669;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-ink: #f5f7fb;
+  --color-panel: #ffffff;
+  --color-white: #0b1222;
+
+  --color-slate-50: #0f172a;
+  --color-slate-100: #111a2e;
+  --color-slate-200: #1e293b;
+  --color-slate-300: #334155;
+  --color-slate-400: #4b5a70;
+  --color-slate-500: #64748b;
+  --color-slate-600: #94a3b8;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+
+  /* Darker accents so blue/violet text keeps its contrast on white */
+  --color-accent: #0f7fc4;
+  --color-accent-soft: #0a6aa6;
+  --color-violet: #6a58e0;
+}
+/* Text on solid accent buttons and tags stays white in both themes */
+:root[data-theme='light'] .bg-accent.text-white,
+:root[data-theme='light'] .bg-accent .text-white {
+  color: #fff;
+}
+/* Covers are dark artwork: fading them into a white card looks muddy, so skip the fade */
+:root[data-theme='light'] .card-fade {
+  opacity: 0;
+}
+/* Softer drop shadows on a light page */
+:root[data-theme='light'] [class*='shadow-black'] {
+  --tw-shadow-color: rgb(15 23 42 / 0.12);
+}
+
+/* Clearer card edges on a light page */
+:root[data-theme='light'] .project-card {
+  border-color: rgb(15 23 42 / 0.14);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}
+:root[data-theme='light'] .project-card:hover {
+  border-color: var(--color-accent);
+}
+
+/* Smooth switch between themes (skipped for reduced motion below) */
+html.theme-switching,
+html.theme-switching * {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease !important;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -39,8 +113,8 @@
   /* Faint blueprint grid used behind sections */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in oklab, var(--color-white) 3.5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-white) 3.5%, transparent) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 }
@@ -55,5 +129,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  html.theme-switching,
+  html.theme-switching * { transition: none !important; }
   .caret { animation: none; }
 }

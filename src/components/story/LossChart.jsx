@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'motion/react'
+import { chartColor } from '../../lib/chartColor'
 
 // Line chart of validation loss for two architectures, drawn as SVG in the
 // site's colours. "Full run" shows the whole curve; "Zoom" shows the second
@@ -95,7 +96,7 @@ export default function LossChart({ data, caption, series = SERIES, formatX = fm
           <div className="flex gap-4 font-mono text-xs">
             {SERIESLIST.map((s) => (
               <span key={s.key} className="inline-flex items-center gap-2 text-slate-300">
-                <span className="h-0.5 w-4 rounded" style={{ background: s.color }} />
+                <span className="h-0.5 w-4 rounded" style={{ background: chartColor(s.color) }} />
                 {s.label}
               </span>
             ))}
@@ -129,14 +130,14 @@ export default function LossChart({ data, caption, series = SERIES, formatX = fm
           {/* grid + axes */}
           {yTicks.map((t) => (
             <g key={`y${t}`}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="rgba(255,255,255,0.06)" />
-              <text x={PAD.left - 10} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#94a3b8" fontFamily="var(--font-mono)">
+              <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} style={{ stroke: 'color-mix(in oklab, var(--color-white) 7%, transparent)' }} />
+              <text x={PAD.left - 10} y={y(t) + 4} textAnchor="end" fontSize="11" style={{ fill: 'var(--color-slate-400)' }} fontFamily="var(--font-mono)">
                 {t.toFixed(zoom ? 2 : 1)}
               </text>
             </g>
           ))}
           {xTicks.map((t) => (
-            <text key={`x${t}`} x={x(t)} y={H - 12} textAnchor="middle" fontSize="11" fill="#94a3b8" fontFamily="var(--font-mono)">
+            <text key={`x${t}`} x={x(t)} y={H - 12} textAnchor="middle" fontSize="11" style={{ fill: 'var(--color-slate-400)' }} fontFamily="var(--font-mono)">
               {FMT(t)}
             </text>
           ))}
@@ -147,7 +148,7 @@ export default function LossChart({ data, caption, series = SERIES, formatX = fm
               key={`${p.key}-${zoom}`}
               d={p.d}
               fill="none"
-              stroke={p.color}
+              style={{ stroke: chartColor(p.color) }}
               strokeWidth={p.bold ? 2.5 : 2}
               strokeLinejoin="round"
               initial={{ pathLength: 0, opacity: 0.4 }}
@@ -164,7 +165,7 @@ export default function LossChart({ data, caption, series = SERIES, formatX = fm
               x={x(p.last[0]) + 8}
               y={y(p.last[1]) + (p.labelDy ?? 4)}
               fontSize="12"
-              fill={p.color}
+              style={{ fill: chartColor(p.color) }}
               fontFamily="var(--font-mono)"
             >
               {p.last[1].toFixed(3)}
@@ -174,9 +175,9 @@ export default function LossChart({ data, caption, series = SERIES, formatX = fm
           {/* hover readout */}
           {hv && (
             <g>
-              <line x1={x(hx)} x2={x(hx)} y1={PAD.top} y2={H - PAD.bottom} stroke="rgba(255,255,255,0.2)" strokeDasharray="3 3" />
+              <line x1={x(hx)} x2={x(hx)} y1={PAD.top} y2={H - PAD.bottom} style={{ stroke: 'color-mix(in oklab, var(--color-white) 25%, transparent)' }} strokeDasharray="3 3" />
               {hv.map((s) =>
-                s.v != null && s.v <= view.yMax ? <circle key={s.key} cx={x(hx)} cy={y(s.v)} r="4" fill="#05070d" stroke={s.color} strokeWidth="2" /> : null,
+                s.v != null && s.v <= view.yMax ? <circle key={s.key} cx={x(hx)} cy={y(s.v)} r="4" style={{ fill: 'var(--color-panel)', stroke: chartColor(s.color) }} strokeWidth="2" /> : null,
               )}
             </g>
           )}

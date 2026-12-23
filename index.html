@@ -7,6 +7,14 @@
     <meta name="description" content="Youngsu (Tony) Choi — AI engineer building neural networks, reinforcement learning agents and computer vision projects." />
     <meta name="theme-color" content="#05070d" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved or system theme before the page paints (see ThemeToggle.jsx)
+      try {
+        var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+        document.documentElement.dataset.theme = t
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f5f7fb')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

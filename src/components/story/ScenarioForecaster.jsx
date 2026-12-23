@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { parseModel, forecast } from '../../lib/loadModel'
 import { asset } from '../../lib/asset'
+import { chartColor } from '../../lib/chartColor'
 
 // Three-scenario load forecaster, like the one in the ELGIS app, running the
 // project's real model in the browser. Each scenario sets a month and changes
 // to a typical zone; the chart shows the forecast load for each hour.
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const COLORS = ['#5cc8ff', '#a78bfa', '#fbbf24']
+const COLORS = ['#5cc8ff', '#a78bfa', '#fbbf24'].map(chartColor)
 
 const START = [
   { name: 'Scenario 1', month: 1, popPct: 0, ev: 0, solar: 0 },
@@ -118,14 +119,14 @@ export default function ScenarioForecaster({ weights, scalers, base, caption }) 
             >
               {ticks.map((t) => (
                 <g key={t}>
-                  <line x1={P.left} x2={W - P.right} y1={y(t)} y2={y(t)} stroke="rgba(255,255,255,0.06)" />
-                  <text x={P.left - 8} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#94a3b8" fontFamily="var(--font-mono)">
+                  <line x1={P.left} x2={W - P.right} y1={y(t)} y2={y(t)} style={{ stroke: 'color-mix(in oklab, var(--color-white) 7%, transparent)' }} />
+                  <text x={P.left - 8} y={y(t) + 4} textAnchor="end" fontSize="11" style={{ fill: 'var(--color-slate-400)' }} fontFamily="var(--font-mono)">
                     {t}
                   </text>
                 </g>
               ))}
               {(W < 520 ? [0, 12, 23] : [0, 6, 12, 18, 23]).map((h) => (
-                <text key={h} x={x(h)} y={H - 10} textAnchor={h === 0 ? 'start' : h === 23 ? 'end' : 'middle'} fontSize="11" fill="#94a3b8" fontFamily="var(--font-mono)">
+                <text key={h} x={x(h)} y={H - 10} textAnchor={h === 0 ? 'start' : h === 23 ? 'end' : 'middle'} fontSize="11" style={{ fill: 'var(--color-slate-400)' }} fontFamily="var(--font-mono)">
                   {String(h).padStart(2, '0')}:00
                 </text>
               ))}
@@ -135,16 +136,16 @@ export default function ScenarioForecaster({ weights, scalers, base, caption }) 
                     key={i}
                     d={c.map((v, h) => `${h ? 'L' : 'M'}${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}
                     fill="none"
-                    stroke={COLORS[i]}
+                    style={{ stroke: COLORS[i] }}
                     strokeWidth="2.5"
                     strokeLinejoin="round"
                   />
                 ))}
               {curves && hover != null && (
                 <g>
-                  <line x1={x(hover)} x2={x(hover)} y1={P.top} y2={H - P.bottom} stroke="rgba(255,255,255,0.2)" strokeDasharray="3 3" />
+                  <line x1={x(hover)} x2={x(hover)} y1={P.top} y2={H - P.bottom} style={{ stroke: 'color-mix(in oklab, var(--color-white) 25%, transparent)' }} strokeDasharray="3 3" />
                   {curves.map((c, i) => (
-                    <circle key={i} cx={x(hover)} cy={y(c[hover])} r="4" fill="#05070d" stroke={COLORS[i]} strokeWidth="2" />
+                    <circle key={i} cx={x(hover)} cy={y(c[hover])} r="4" style={{ fill: 'var(--color-panel)', stroke: COLORS[i] }} strokeWidth="2" />
                   ))}
                 </g>
               )}

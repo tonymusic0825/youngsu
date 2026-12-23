@@ -9,6 +9,7 @@ import { stories } from '../data/stories'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
 import { asset } from '../lib/asset'
+import ThemeToggle from '../components/ThemeToggle'
 
 const ease = [0.22, 1, 0.36, 1]
 const fadeUp = (delay = 0) => ({
@@ -36,9 +37,12 @@ function TopBar() {
           <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" />
           All projects
         </Link>
-        <Link to="/" className="font-mono text-sm text-slate-100">
-          <span className="text-accent">~/</span>youngsu<span className="caret text-accent">_</span>
-        </Link>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Link to="/" className="font-mono text-sm text-slate-100">
+            <span className="text-accent">~/</span>youngsu<span className="caret text-accent">_</span>
+          </Link>
+        </div>
       </div>
       {/* Reading progress */}
       <motion.div

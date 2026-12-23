@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { asset } from '../lib/asset'
 import { profile } from '../data/profile'
+import ThemeToggle from './ThemeToggle'
 
 // For now these jump to sections on the home page.
 // When we add real pages (About, Projects) they'll become router links.
@@ -46,6 +47,7 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
+          <ThemeToggle className="ml-1" />
           <a
             href={asset(profile.resume)}
             target="_blank"

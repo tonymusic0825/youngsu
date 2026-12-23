@@ -39,7 +39,7 @@ export default function ProjectCard({ project, index = 0 }) {
       <Wrapper
         {...wrapperProps}
         onPointerMove={onPointerMove}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-panel/60 transition duration-300 hover:-translate-y-1 hover:border-accent/40"
+        className="project-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-panel/60 transition duration-300 hover:-translate-y-1 hover:border-accent/40"
       >
         {/* Spotlight that follows the cursor */}
         <div
@@ -57,7 +57,7 @@ export default function ProjectCard({ project, index = 0 }) {
             loading="lazy"
             className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/10 to-transparent" />
+          <div className="card-fade absolute inset-0 bg-gradient-to-t from-panel via-panel/10 to-transparent" />
           <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-ink/70 px-2.5 py-1 font-mono text-[11px] text-slate-300 backdrop-blur">
             <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} />
             {s.label}
